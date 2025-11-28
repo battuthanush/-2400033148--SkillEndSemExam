@@ -1,0 +1,124 @@
+/* Page layout */
+:root {
+  --bg: #eef4ff;
+  --card-bg: #ffffff;
+  --muted: #3b566f;
+  --accent: #4b8bff;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: #102233;
+}
+
+/* Page container */
+.page {
+  min-height: 100vh;
+  padding: 36px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Title */
+.title {
+  margin: 0 0 20px 0;
+  font-size: 28px;
+  color: #0b2340;
+}
+
+/* Responsive grid for two cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 360px));
+  gap: 20px;
+  width: 100%;
+  max-width: 900px;
+  justify-content: center;
+}
+
+/* Card */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(12, 24, 64, 0.06);
+  overflow: hidden;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Image link wrapper to show clickable cursor */
+.imgLink {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+/* Avatar */
+.avatar {
+  width: 220px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 4px solid rgba(75, 139, 255, 0.18);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  display: inline-block;
+}
+
+.imgLink:hover .avatar {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(10, 30, 80, 0.12);
+}
+
+/* Info block */
+.info {
+  width: 100%;
+  text-align: left;
+  margin-top: 14px;
+  padding: 0 6px;
+}
+
+.name {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  color: #07263f;
+}
+
+.info p {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Source link */
+.sourceLink {
+  display: inline-block;
+  margin-top: 12px;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sourceLink:hover {
+  text-decoration: underline;
+}
+
+/* Small screens tweaks */
+@media (max-width: 420px) {
+  .avatar {
+    width: 180px;
+    height: 210px;
+  }
+  .grid {
+    gap: 14px;
+  }
+}
